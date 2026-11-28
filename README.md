@@ -30,15 +30,15 @@
 
 <!-- tailor:social-header:start -->
 <p align="center">
-  <a href="https://nothing-but-nix.wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/hero-dark.svg"><img src="pages/social/hero-light.svg" alt="Nothing But Nix"></picture></a>
+  <a href="https://nothing-but-nix.wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/hero-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/hero-light.svg" alt="Nothing But Nix"></picture></a>
 </p>
 <!-- tailor:social-header:end -->
 
 <!-- tailor:social-links:start -->
 <p align="center">
-  <a href="https://bsky.app/profile/wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/link-bluesky-dark.svg"><img src="pages/social/link-bluesky-light.svg" alt="Bluesky"></picture></a>
-  <a href="https://wimpysworld.social/@martin"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/link-mastodon-dark.svg"><img src="pages/social/link-mastodon-light.svg" alt="Mastodon"></picture></a>
-  <a href="https://linkedin.com/in/martinwimpress"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/link-linkedin-dark.svg"><img src="pages/social/link-linkedin-light.svg" alt="LinkedIn"></picture></a>
+  <a href="https://bsky.app/profile/wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/link-bluesky-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/link-bluesky-light.svg" alt="Bluesky"></picture></a>
+  <a href="https://wimpysworld.social/@martin"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/link-mastodon-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/link-mastodon-light.svg" alt="Mastodon"></picture></a>
+  <a href="https://linkedin.com/in/martinwimpress"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/link-linkedin-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/link-linkedin-light.svg" alt="LinkedIn"></picture></a>
 </p>
 <!-- tailor:social-links:end -->
 
@@ -101,7 +101,7 @@ jobs:
 
 <!-- tailor:social-sponsors:start -->
 <p align="center">
-  <a href="https://github.com/sponsors/flexiondotorg"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/sponsors-dark.svg"><img src="pages/social/sponsors-light.svg" alt="Nothing But Nix sponsors"></picture></a>
+  <a href="https://github.com/sponsors/flexiondotorg"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/sponsors-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/sponsors-light.svg" alt="Nothing But Nix sponsors"></picture></a>
 </p>
 <!-- tailor:social-sponsors:end -->
 
@@ -401,7 +401,7 @@ Now go and build something amazing with all that glorious Nix store space! ‚ùÑÔ∏
 
 <!-- tailor:social-stars:start -->
 <p align="center">
-  <a href="https://github.com/wimpysworld/nothing-but-nix/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/stars-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/stars-light.svg" alt="Nothing But Nix star history"></picture></a>
+  <a href="https://github.com/wimpysworld/nothing-but-nix"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/stars-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/stars-light.svg" alt="Nothing But Nix star history"></picture></a>
 </p>
 <!-- tailor:social-stars:end -->
 
@@ -413,6 +413,6 @@ Now go and build something amazing with all that glorious Nix store space! ‚ùÑÔ∏
 
 <!-- tailor:social-footer:start -->
 <p align="center">
-  <a href="https://tailor.wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/footer-dark.svg"><img src="pages/social/footer-light.svg" alt="Fitted by Tailor"></picture></a>
+  <a href="https://tailor.wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/footer-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/nothing-but-nix/social-assets/footer-light.svg" alt="Fitted by Tailor"></picture></a>
 </p>
 <!-- tailor:social-footer:end -->
