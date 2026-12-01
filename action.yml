@@ -225,6 +225,8 @@ runs:
     - name: The Setup
       if: steps.environment-check.outputs.is_supported == 'true' && steps.set-hatchet-protocol.outputs.level >= 1
       shell: bash
+      env:
+        RMZ_DOWNLOAD_TOKEN: ${{ github.token }}
       run: |
         # rmz from Fast Unix Commands, pinned to one release. Check the
         # download against the SHA-256 of the release asset before use.
@@ -251,9 +253,40 @@ runs:
           exit 1
         fi
 
+        # Parallel jobs all fetch the same release asset, which GitHub answers
+        # with HTTP 618 abuse detection. Resolve the asset through the
+        # authenticated API when a token is available, and fall back to the
+        # direct download URL on any failure. The pinned SHA-256 check below
+        # is unchanged.
         DOWNLOAD_URL="https://github.com/SUPERCILEX/fuc/releases/download/${RMZ_VERSION}/${ASSET}"
         rmz_dir="$(mktemp -d)"
-        curl --fail --silent --show-error --location --retry 3 -o "${rmz_dir}/rmz" "$DOWNLOAD_URL"
+        trap 'rm -rf "${rmz_dir}"' EXIT
+
+        function download_rmz() {
+          if [[ -n "${RMZ_DOWNLOAD_TOKEN}" && "${GITHUB_SERVER_URL}" == "https://github.com" ]] &&
+            command -v jq >/dev/null; then
+            local asset_id
+            asset_id=$(
+              curl --fail --silent --show-error --retry 3 --retry-all-errors \
+                -H "Authorization: Bearer ${RMZ_DOWNLOAD_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/SUPERCILEX/fuc/releases/tags/${RMZ_VERSION}" |
+                jq -r --arg name "${ASSET}" '.assets[] | select(.name == $name) | .id'
+            ) || asset_id=""
+            if [[ -n "${asset_id}" && "${asset_id}" != "null" ]] &&
+              curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+                -H "Authorization: Bearer ${RMZ_DOWNLOAD_TOKEN}" \
+                -H "Accept: application/octet-stream" \
+                -o "${rmz_dir}/rmz" \
+                "https://api.github.com/repos/SUPERCILEX/fuc/releases/assets/${asset_id}"; then
+              return 0
+            fi
+            echo "::warning::Authenticated rmz download failed, falling back to ${DOWNLOAD_URL}"
+          fi
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            -o "${rmz_dir}/rmz" "${DOWNLOAD_URL}"
+        }
+        download_rmz
         # macOS has shasum but no sha256sum
         function check_sha256() {
           if [[ "${RUNNER_OS}" == "macOS" ]]; then
@@ -264,12 +297,10 @@ runs:
         }
         if ! echo "${RMZ_SHA256}  ${rmz_dir}/rmz" | check_sha256; then
           echo "::error::The rmz ${RMZ_VERSION} download for ${URL_ARCH} does not match the expected SHA-256 ${RMZ_SHA256}"
-          rm -rf "${rmz_dir}"
           exit 1
         fi
         sudo mkdir -p "${RMZ_BIN%/*}"
         sudo install -m 0755 "${rmz_dir}/rmz" "${RMZ_BIN}"
-        rm -rf "${rmz_dir}"
         rmz --version
     - name: The Volume
       if: runner.os == 'Linux' && steps.environment-check.outputs.is_supported == 'true'
