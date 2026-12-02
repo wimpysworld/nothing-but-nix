@@ -34,6 +34,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           path: ./.github/actions/this
+      - name: Seed local CA sentinel
+        run: sudo touch /usr/local/share/ca-certificates/.nothing-but-nix-sentinel
       - name: Purge
         uses: ./.github/actions/this
         with:
@@ -42,6 +44,8 @@ jobs:
           btrfs-compression: ${{ matrix.btrfs-compression || 'zstd:1' }}
       - name: Check TMPDIR
         run: bash ./.github/actions/this/.github/scripts/check-tmpdir.sh
+      - name: Check local CA certificates directory
+        run: bash ./.github/actions/this/.github/scripts/check-ca-certificates.sh .nothing-but-nix-sentinel
       - name: Check /nix volume
         env:
           HATCHET_PROTOCOL: ${{ matrix.hatchet-protocol }}

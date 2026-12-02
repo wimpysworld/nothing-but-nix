@@ -406,6 +406,14 @@ runs:
         # Renaming is instant; the contents are deleted in the background by Cleave.
         sudo mv /usr/local /usr/local.purge
         sudo mkdir -p /usr/local/{bin,doc,include,lib,man,sbin,share,src} || true
+        # The Ubuntu ca-certificates package owns /usr/local/share/ca-certificates.
+        # Move it back before Cleave deletes /usr/local.purge so local root CAs and
+        # update-ca-certificates still work (#69).
+        if [[ -d /usr/local.purge/share/ca-certificates && ! -L /usr/local.purge/share/ca-certificates ]]; then
+          sudo mv /usr/local.purge/share/ca-certificates /usr/local/share/ca-certificates
+        else
+          sudo mkdir -p /usr/local/share/ca-certificates
+        fi
     - name: The Purge
       id: purge
       if: runner.os == 'Linux' && steps.environment-check.outputs.is_supported == 'true'
