@@ -120,7 +120,7 @@ jobs:
         env:
           HATCHET_PROTOCOL: ${{ matrix.hatchet-protocol }}
         run: bash ./.github/actions/this/.github/scripts/check-nix-volume.sh "${HATCHET_PROTOCOL}"
-      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: nixbuild/nix-quick-install-action@v36
       - name: Nix
         run: |
           nix --version
@@ -311,7 +311,7 @@ jobs:
         if: matrix.installer == 'determinate-nix-action'
       - uses: cachix/install-nix-action@v32
         if: matrix.installer == 'cachix-nix-action'
-      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: nixbuild/nix-quick-install-action@v36
         if: matrix.installer == 'nix-quick-install'
       - name: Nix
         env:
