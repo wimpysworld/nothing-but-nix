@@ -323,7 +323,9 @@ jobs:
           nix build "${HELLO}"
   macos-background-purge:
     name: background purge (rampage) on macos-26
+    # Sequence after the macos matrix to stay within GitHub's five-job macOS concurrency cap while still running when a matrix cell fails.
     needs: [macos]
+    if: ${{ !cancelled() && (needs.macos.result == 'success' || needs.macos.result == 'failure') }}
     runs-on: macos-26
     timeout-minutes: 30
     permissions:
